@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            box-shadow: 3px 3px 3px black;
+        }
+        img {
+            width: 200px;
+        }
+        #contenedor {display: flex; justify-content: space-around;padding: 20px; background-color: purple;}
+       
+        #contenedor div {
+            background-color: white; padding: 20px ;text-align: center;
+        }
+        table#tabla-jugadores,td,th {
+            border: 2px solid purple; border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jugadores del Real Madrid</h1>
+    <audio src="himno-real-madrid.mp3">Escuchar himno del REAL MADRID</audio>
+    <div id="contenedor">
+
+    </div>
+    <table id="tabla-jugadores">
+     
+    </table>
+
+    <script>
+        let jugadores = [
+            {
+                nombre:"Mbappe",
+                edad: 28,
+                ficha: 200000000,
+                foto: "mbappe.webp",
+               
+            },
+            {
+                nombre:"Valverde",
+                edad: 26,
+                ficha: 189072513,
+                foto: "valverde.webp",
+            },
+            {
+                nombre:"Carvajal",
+                edad: 34,
+                ficha: 202351035,
+                foto: "carvajal.jpg",
+            },    
+            {
+                nombre:"Vinicius",
+                edad: 27,
+                ficha: 192351035,
+                foto: "vini.webp",
+            },        
+        ]
+
+        for ( let i=0;i<jugadores.length;i++){
+           // jugador = jugadores[i];
+            nombreJugador = jugadores[i].nombre;
+            edadJugador = jugadores[i].edad;
+            fichaJugador = jugadores[i].ficha;
+            fotoJugador = jugadores[i].foto
+            nuevaCaja = document.createElement("div");
+            nuevoH1 = document.createElement("h1");
+            nuevoH1.innerHTML = nombreJugador;
+            nuevaCaja.appendChild(nuevoH1);
+
+
+            //creo un h2 para contener la edad
+            nuevoH2 = document.createElement("h2");
+            nuevoH2.innerHTML = "Edad: "+edadJugador;
+            nuevaCaja.appendChild(nuevoH2);
+            nuevoP = document.createElement("h3");
+            nuevoP.innerHTML = "Cobra "+fichaJugador;
+            nuevaCaja.appendChild(nuevoP);
+
+            //creo una nueva imagen para poner la foto
+            nuevaFoto = document.createElement("img");
+            nuevaFoto.src = fotoJugador;
+            nuevaCaja.appendChild(nuevaFoto);
+
+            //finalmente agregamos la caja 
+            document.getElementById("contenedor").appendChild(nuevaCaja);
+        }
+
+
+         //CREACION DE LA TABLA DE JUGADORES
+         //LE AÑADO LA CABECERA A LA TABLA
+         let nuevoTRCabecera = document.createElement("tr");
+         let cabeceraNombre = document.createElement("th");
+         cabeceraNombre.innerHTML="Nombre";
+         nuevoTRCabecera.appendChild(cabeceraNombre);
+
+         let cabeceraEdad = document.createElement("th");
+         cabeceraEdad.innerHTML="Edad";
+         nuevoTRCabecera.appendChild(cabeceraEdad);
+
+         let cabeceraFicha = document.createElement("th");
+         cabeceraFicha.innerHTML="Ficha";
+         nuevoTRCabecera.appendChild(cabeceraFicha);
+
+
+         //añado la imagen
+         let tdFoto = document.createElement("td");
+         nuevaFoto = document.createElement("img");
+         nuevaFoto.src = jugadores.foto;
+         tdFoto.appendChild(nuevaFoto);
+
+
+         //añado la fila a la tabla
+         document.getElementById("tabla-jugadores").appendChild(nuevoTRCabecera);
+
+
+         //recorro todos los jugadores y creo una fila para cada uno
+         for (  let jugador of jugadores  ){
+          let nuevoTR = document.createElement("tr");
+          //creo un td para el nombre
+          let tdNombre = document.createElement("td");
+          tdNombre.innerHTML = jugador.nombre;
+          nuevoTR.appendChild(tdNombre);
+
+            let tdEdad=document.createElement(  "td"  );
+           tdEdad.innerHTML = jugador.edad;
+           nuevoTR.appendChild(  tdEdad  );
+
+           let tdFicha=document.createElement(  "td"  );
+           tdFicha.innerHTML = jugador.ficha;
+           nuevoTR.appendChild(  tdFicha  )
+
+           let tdFoto = document.createElement("td");
+           nuevaFoto = document.createElement("img");
+           nuevaFoto.src = jugador.foto;
+           tdFoto.appendChild(nuevaFoto);
+nuevoTR.appendChild(  tdFoto  );
+           
+
+          //añado a la tabla
+          document.getElementById("tabla-jugadores").appendChild(nuevoTR);
+         }
+         
+         
+         
+          
+
+
+    </script>
+</body>
+</html>
